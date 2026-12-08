@@ -97,9 +97,9 @@
   },
   {
     "repository": "laravel-query-budget",
-    "commit": "850fc5a03e7d78af4ed1ccdbb6d522df0406e7ec",
+    "commit": "b42c365ab030d31f892eabe45b36e8ad2bb8a381",
     "crate": "byteminus-laravel-query-budget",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   {
     "repository": "laravel-readiness-probe-client",
