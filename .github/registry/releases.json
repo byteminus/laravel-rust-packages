@@ -1,0 +1,122 @@
+[
+  {
+    "repository": "byteguard",
+    "commit": "04f666d8287036838fd098de8e42f9831655edf6",
+    "crate": "byteminus-guard",
+    "version": "1.0.1"
+  },
+  {
+    "repository": "laravel-accept-negotiation",
+    "commit": "01730ac6c97c6ec05b86ee0b2f7ce7055713a24a",
+    "crate": "laravel-accept-negotiation",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-cache-control",
+    "commit": "b4e507d5a7768bce06809f5ead84d8df4665feb6",
+    "crate": "laravel-cache-control",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-config-validation",
+    "commit": "ba783f254b6e77801ecc9d71aa8e0bd02e6a5498",
+    "crate": "laravel-config-validation",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-csv-export",
+    "commit": "060447c34785a3c212330f2f1065f52608720773",
+    "crate": "laravel-csv-export",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-csv-import",
+    "commit": "747a2794100e428e20ab1f83511f1bdf99969e61",
+    "crate": "laravel-csv-import",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-etag",
+    "commit": "05f6f5d737f78a1741d744335c84efff3fac06bb",
+    "crate": "laravel-etag",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-event-schema",
+    "commit": "cfdeddd9833e0189b12371aea593f02dc8f4a12d",
+    "crate": "laravel-event-schema",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-feature-snapshots",
+    "commit": "759b9c2eca276afc59bc32b1b591b29e3241445f",
+    "crate": "laravel-feature-snapshots",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-health-check",
+    "commit": "2dc3a8bfc0839ad6d4ad432633a20cac9b542df8",
+    "crate": "byteminus-laravel-health-check",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-job-drift",
+    "commit": "9c94e726c5771d0511c87bd332bf626c2521901c",
+    "crate": "byteminus-laravel-job-drift",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-link-header",
+    "commit": "5156a94b15f86d64652d2e1f07811355fcec4f59",
+    "crate": "laravel-link-header",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-locale-negotiation",
+    "commit": "48a361c52830e285e71871c52a7dde233b386cd5",
+    "crate": "laravel-locale-negotiation",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-maintenance-response",
+    "commit": "3af476af2d4b4807159f45ef4d4d7585d5f111f8",
+    "crate": "laravel-maintenance-response",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-page-window",
+    "commit": "35678ada9dfa95fe919655819363e0339c7bda8b",
+    "crate": "laravel-page-window",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-problem-details",
+    "commit": "5b3da0832070ab03637238293e20992ed7b96993",
+    "crate": "laravel-problem-details",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-query-budget",
+    "commit": "850fc5a03e7d78af4ed1ccdbb6d522df0406e7ec",
+    "crate": "byteminus-laravel-query-budget",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-readiness-probe-client",
+    "commit": "d538dfd196a2dcc7ce38880fe389f98bc760592e",
+    "crate": "laravel-readiness-probe-client",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-request-id",
+    "commit": "6a9aedf7456d7a9b61010c830874856f4f1f017c",
+    "crate": "laravel-request-id",
+    "version": "1.0.0"
+  },
+  {
+    "repository": "laravel-server-timing",
+    "commit": "831175345d827e600bfb2ad9a38a20e66a0d5da5",
+    "crate": "laravel-server-timing",
+    "version": "1.0.0"
+  }
+]
