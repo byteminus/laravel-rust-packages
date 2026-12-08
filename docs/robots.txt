@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://byteminus.github.io/laravel-rust-packages/sitemap.xml
