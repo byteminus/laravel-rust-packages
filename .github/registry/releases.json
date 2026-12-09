@@ -115,8 +115,8 @@
   },
   {
     "repository": "laravel-server-timing",
-    "commit": "831175345d827e600bfb2ad9a38a20e66a0d5da5",
-    "crate": "laravel-server-timing",
+    "commit": "d1960ab935ffa4f05a4eefb5ed59b275e9170a18",
+    "crate": "byteminus-laravel-server-timing",
     "version": "1.0.0"
   }
 ]

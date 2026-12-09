@@ -6,27 +6,40 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import sys
 import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
-def registered_checksum(name, version):
+def registered_releases(name):
     key = f"{name[:2]}/{name[2:4]}/{name}"
     request = Request(
         f"https://index.crates.io/{key}", headers={"User-Agent": "byteminus-release-ci"}
     )
     try:
         with urlopen(request, timeout=30) as response:
-            for line in response:
-                release = json.loads(line)
-                if release["vers"] == version:
-                    return release["cksum"]
+            return [json.loads(line) for line in response if line.strip()]
     except HTTPError as error:
         if error.code != 404:
             raise
-    return None
+    return []
+
+
+def preflight(packages):
+    """Check the entire first-release batch before uploading anything."""
+    pending = []
+    for name, version, path, checksum in packages:
+        releases = registered_releases(name)
+        match = next((release for release in releases if release["vers"] == version), None)
+        if match is not None:
+            if match["cksum"] != checksum:
+                raise SystemExit(f"{name} {version} already exists with a different checksum.")
+            print(f"Verified existing https://crates.io/crates/{name}/{version}", flush=True)
+        elif releases:
+            raise SystemExit(f"{name} is already registered at another version; no crates uploaded.")
+        else:
+            pending.append((name, version, path))
+    return pending
 
 
 def main():
@@ -42,6 +55,7 @@ def main():
     if options.mode == "publish" and not token:
         raise SystemExit("The CARGO_REGISTRY_TOKEN repository secret is missing.")
 
+    packages = []
     for release in releases:
         repo, commit, name, version = (
             release[key] for key in ("repository", "commit", "crate", "version")
@@ -57,32 +71,33 @@ def main():
             )
             subprocess.run(["git", "checkout", "--detach", "FETCH_HEAD"], cwd=path, env=public_env, check=True)
             subprocess.run(["cargo", "package"], cwd=path, env=public_env, check=True)
-        else:
-            actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=path, text=True, env=public_env).strip()
-            if actual != commit:
-                raise SystemExit(f"Unexpected commit for {repo}: {actual}")
-            archive = target / "package" / f"{name}-{version}.crate"
-            checksum = sha256(archive.read_bytes()).hexdigest()
-            registered = registered_checksum(name, version)
-            if registered is not None:
-                if registered != checksum:
-                    raise SystemExit(f"{name} {version} already exists with a different checksum.")
-                print(f"Verified existing https://crates.io/crates/{name}/{version}", flush=True)
-                continue
-            publish_env = dict(public_env, CARGO_REGISTRY_TOKEN=token)
-            for attempt in range(3):
-                result = subprocess.run(
-                    ["cargo", "publish", "--no-verify"], cwd=path, env=publish_env,
-                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
-                )
-                print(result.stdout, end="", flush=True)
-                if result.returncode == 0:
-                    break
-                if attempt == 2 or "429" not in result.stdout:
-                    raise SystemExit(f"Publication failed for {name} {version}.")
-                print("The registry rate-limited publication. Waiting ten minutes.", flush=True)
-                time.sleep(610)
-            print(f"Published https://crates.io/crates/{name}/{version}", flush=True)
+        actual = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=path, text=True, env=public_env
+        ).strip()
+        if actual != commit:
+            raise SystemExit(f"Unexpected commit for {repo}: {actual}")
+        archive = target / "package" / f"{name}-{version}.crate"
+        packages.append((name, version, path, sha256(archive.read_bytes()).hexdigest()))
+
+    pending = preflight(packages)
+    if options.mode == "verify":
+        return
+
+    for name, version, path in pending:
+        publish_env = dict(public_env, CARGO_REGISTRY_TOKEN=token)
+        for attempt in range(3):
+            result = subprocess.run(
+                ["cargo", "publish", "--no-verify"], cwd=path, env=publish_env,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+            )
+            print(result.stdout, end="", flush=True)
+            if result.returncode == 0:
+                break
+            if attempt == 2 or "429" not in result.stdout:
+                raise SystemExit(f"Publication failed for {name} {version}.")
+            print("The registry rate-limited publication. Waiting ten minutes.", flush=True)
+            time.sleep(610)
+        print(f"Published https://crates.io/crates/{name}/{version}", flush=True)
 
 
 if __name__ == "__main__":
